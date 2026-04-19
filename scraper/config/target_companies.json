@@ -1,0 +1,202 @@
+[
+  {
+    "name": "Apptronik",
+    "website": "https://apptronik.com",
+    "ats": "greenhouse",
+    "ats_id": "apptronik",
+    "ats_url": "https://boards.greenhouse.io/apptronik",
+    "industry_type": ["Humanoid Robotics", "AI/ML", "Smart Factory"],
+    "funding_stage": "Series C+",
+    "headquarters": "Austin, TX"
+  },
+  {
+    "name": "Path Robotics",
+    "website": "https://path-robotics.com",
+    "ats": "greenhouse",
+    "ats_id": "pathrobotics",
+    "ats_url": "https://boards.greenhouse.io/pathrobotics",
+    "industry_type": ["Robotics", "AI/ML", "Smart Factory"],
+    "funding_stage": "Series C+",
+    "headquarters": "Columbus, OH"
+  },
+  {
+    "name": "Intrinsic",
+    "website": "https://intrinsic.ai",
+    "ats": "greenhouse",
+    "ats_id": "intrinsicrobotics",
+    "ats_url": "https://boards.greenhouse.io/intrinsicrobotics",
+    "industry_type": ["Robotics", "AI/ML", "Smart Factory"],
+    "funding_stage": "Series C+",
+    "headquarters": "Mountain View, CA"
+  },
+  {
+    "name": "Machina Labs",
+    "website": "https://machinalabs.ai",
+    "ats": "lever",
+    "ats_id": "MachinaLabs",
+    "ats_url": "https://jobs.lever.co/MachinaLabs",
+    "industry_type": ["Smart Factory", "Robotics", "AI/ML"],
+    "funding_stage": "Series B",
+    "headquarters": "Los Angeles, CA"
+  },
+  {
+    "name": "Viam",
+    "website": "https://viam.com",
+    "ats": "greenhouse",
+    "ats_id": "viamrobotics",
+    "ats_url": "https://boards.greenhouse.io/viamrobotics",
+    "industry_type": ["Robotics", "Edge Computing", "AI/ML"],
+    "funding_stage": "Series A",
+    "headquarters": "New York, NY"
+  },
+  {
+    "name": "Tulip Interfaces",
+    "website": "https://tulip.co",
+    "ats": "greenhouse",
+    "ats_id": "tulip",
+    "ats_url": "https://boards.greenhouse.io/tulip",
+    "industry_type": ["MES", "Smart Factory", "IT/OT Integration"],
+    "funding_stage": "Series C+",
+    "headquarters": "Somerville, MA"
+  },
+  {
+    "name": "Bright Machines",
+    "website": "https://brightmachines.com",
+    "ats": "lever",
+    "ats_id": "brightmachines",
+    "ats_url": "https://jobs.lever.co/brightmachines",
+    "industry_type": ["Robotics", "Smart Factory", "Firmware"],
+    "funding_stage": "Series C+",
+    "headquarters": "San Francisco, CA"
+  },
+  {
+    "name": "Fictiv",
+    "website": "https://fictiv.com",
+    "ats": "greenhouse",
+    "ats_id": "fictiv",
+    "ats_url": "https://boards.greenhouse.io/fictiv",
+    "industry_type": ["Digital Manufacturing", "Supply Chain Tech"],
+    "funding_stage": "Series C+",
+    "headquarters": "San Francisco, CA"
+  },
+  {
+    "name": "Xometry",
+    "website": "https://xometry.com",
+    "ats": "greenhouse",
+    "ats_id": "xometry",
+    "ats_url": "https://boards.greenhouse.io/xometry",
+    "industry_type": ["Digital Manufacturing", "Supply Chain Tech"],
+    "funding_stage": "Public",
+    "headquarters": "Derwood, MD"
+  },
+  {
+    "name": "Redwood Materials",
+    "website": "https://redwoodmaterials.com",
+    "ats": "greenhouse",
+    "ats_id": "redwoodmaterials",
+    "ats_url": "https://boards.greenhouse.io/redwoodmaterials",
+    "industry_type": ["EV / Battery Tech", "Smart Factory", "IIoT"],
+    "funding_stage": "Series C+",
+    "headquarters": "Carson City, NV"
+  },
+  {
+    "name": "Group14 Technologies",
+    "website": "https://group14.technology",
+    "ats": "greenhouse",
+    "ats_id": "group14",
+    "ats_url": "https://boards.greenhouse.io/group14",
+    "industry_type": ["EV / Battery Tech", "Manufacturing", "IIoT"],
+    "funding_stage": "Series C+",
+    "headquarters": "Woodinville, WA"
+  },
+  {
+    "name": "Augury",
+    "website": "https://augury.com",
+    "ats": "greenhouse",
+    "ats_id": "augury",
+    "ats_url": "https://boards.greenhouse.io/augury",
+    "industry_type": ["Predictive Maintenance AI", "IIoT", "Smart Factory"],
+    "funding_stage": "Series C+",
+    "headquarters": "New York, NY"
+  },
+  {
+    "name": "Samsara",
+    "website": "https://samsara.com",
+    "ats": "greenhouse",
+    "ats_id": "samsara",
+    "ats_url": "https://boards.greenhouse.io/samsara",
+    "industry_type": ["IIoT", "Edge Computing", "Supply Chain Tech"],
+    "funding_stage": "Public",
+    "headquarters": "San Francisco, CA"
+  },
+  {
+    "name": "Markforged",
+    "website": "https://markforged.com",
+    "ats": "greenhouse",
+    "ats_id": "markforged",
+    "ats_url": "https://boards.greenhouse.io/markforged",
+    "industry_type": ["Digital Twin", "Smart Factory", "Manufacturing"],
+    "funding_stage": "Public",
+    "headquarters": "Waltham, MA"
+  },
+  {
+    "name": "Formlabs",
+    "website": "https://formlabs.com",
+    "ats": "greenhouse",
+    "ats_id": "formlabs",
+    "ats_url": "https://boards.greenhouse.io/formlabs",
+    "industry_type": ["Digital Twin", "Manufacturing", "Smart Factory"],
+    "funding_stage": "Series C+",
+    "headquarters": "Somerville, MA"
+  },
+  {
+    "name": "Wayve",
+    "website": "https://wayve.ai",
+    "ats": "greenhouse",
+    "ats_id": "wayve",
+    "ats_url": "https://boards.greenhouse.io/wayve",
+    "industry_type": ["Computer Vision", "Robotics", "Edge Computing"],
+    "funding_stage": "Series C+",
+    "headquarters": "London, UK"
+  },
+  {
+    "name": "Figure AI",
+    "website": "https://figure.ai",
+    "ats": "greenhouse",
+    "ats_id": "figureai",
+    "ats_url": "https://boards.greenhouse.io/figureai",
+    "industry_type": ["Humanoid Robotics", "AI/ML", "Smart Factory"],
+    "funding_stage": "Series C+",
+    "headquarters": "Sunnyvale, CA"
+  },
+  {
+    "name": "Verkada",
+    "website": "https://verkada.com",
+    "ats": "greenhouse",
+    "ats_id": "verkada",
+    "ats_url": "https://boards.greenhouse.io/verkada",
+    "industry_type": ["IIoT", "Computer Vision", "Edge Computing"],
+    "funding_stage": "Series C+",
+    "headquarters": "San Mateo, CA"
+  },
+  {
+    "name": "Flexport",
+    "website": "https://flexport.com",
+    "ats": "greenhouse",
+    "ats_id": "flexport",
+    "ats_url": "https://boards.greenhouse.io/flexport",
+    "industry_type": ["Supply Chain Tech", "Digital Manufacturing"],
+    "funding_stage": "Series C+",
+    "headquarters": "San Francisco, CA"
+  },
+  {
+    "name": "Lucid Motors",
+    "website": "https://lucidmotors.com",
+    "ats": "greenhouse",
+    "ats_id": "lucidmotors",
+    "ats_url": "https://boards.greenhouse.io/lucidmotors",
+    "industry_type": ["EV / Battery Tech", "Manufacturing", "Smart Factory"],
+    "funding_stage": "Public",
+    "headquarters": "Newark, CA"
+  }
+]

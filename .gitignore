@@ -1,0 +1,18 @@
+# Supabase CLI (local)
+supabase/.temp/
+.branches/
+
+# Dependencies & build
+node_modules/
+frontend/.next/
+frontend/out/
+
+# Environment
+.env
+.env.local
+*.local
+
+# Python
+scraper/.venv/
+__pycache__/
+*.pyc

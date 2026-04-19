@@ -1,0 +1,85 @@
+name: SmartFound Job Scraper
+
+on:
+  schedule:
+    # Run daily at 06:00 UTC (midnight PT / early morning ET)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      company:
+        description: "Scrape a specific company only (leave empty for all)"
+        required: false
+        type: string
+      dry_run:
+        description: "Dry run (classify but don't write to DB)"
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  scrape:
+    name: Scrape & classify Industry 4.0 jobs
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          version: "latest"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install scraper dependencies
+        working-directory: scraper
+        run: |
+          uv venv
+          uv pip install -r requirements.txt
+
+      - name: Install Playwright browsers
+        working-directory: scraper
+        run: |
+          source .venv/bin/activate
+          playwright install chromium --with-deps
+
+      - name: Run scraper
+        working-directory: scraper
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          source .venv/bin/activate
+          python main.py \
+            ${{ github.event.inputs.company && format('--company "{0}"', github.event.inputs.company) || '' }} \
+            ${{ github.event.inputs.dry_run == 'true' && '--dry-run' || '' }}
+
+      - name: Print DB stats
+        working-directory: scraper
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        if: always()
+        run: |
+          source .venv/bin/activate
+          python main.py --stats
+
+      - name: Notify on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `[Scraper] Daily run failed — ${new Date().toISOString().slice(0,10)}`,
+              body: `Workflow run: ${context.runId}\n\nCheck the logs at: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+              labels: ['bug', 'scraper']
+            })

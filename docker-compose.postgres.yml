@@ -1,0 +1,27 @@
+# Optional: PostgreSQL only (port 54332) — for raw SQL, backups, or tooling.
+# This does NOT expose PostgREST or Supabase Auth; the Next.js app and Python
+# scraper expect the Supabase HTTP API. For full local development use:
+#   npx supabase start
+# (see readme.md — Option A).
+
+services:
+  postgres-only:
+    image: postgres:17-alpine
+    container_name: smartfound-postgres-only
+    restart: unless-stopped
+    ports:
+      - "54332:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: smartfound
+    volumes:
+      - smartfound_pgdata_only:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d smartfound"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  smartfound_pgdata_only:
