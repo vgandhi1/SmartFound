@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ExternalLink, MapPin, Users, TrendingUp, ArrowLeft } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { JobCard } from "@/components/JobCard";
-import { getClearbitLogoUrl } from "@/lib/utils";
+import { getCompanyLogoUrl } from "@/lib/utils";
 import type { Company, Job } from "@/types";
 
 interface PageProps {
@@ -43,7 +43,7 @@ export default async function CompanyDetailPage({ params }: PageProps) {
     .order("posted_at", { ascending: false });
 
   const typedCompany = company as unknown as Company;
-  const logoUrl = typedCompany.logo_url || getClearbitLogoUrl(typedCompany.website);
+  const logoUrl = typedCompany.logo_url || getCompanyLogoUrl(typedCompany.website);
 
   return (
     <div className="container mx-auto max-w-5xl py-8 px-4">

@@ -1,6 +1,8 @@
 # SmartFound
 
-Industry 4.0 job board connecting IT/OT engineering roles with hard-tech employers. Product vision lives in **[plan.md](./plan.md)**.
+Industry 4.0 job board connecting IT/OT engineering roles with hard-tech employers. Product vision lives in **[docs/plan.md](./docs/plan.md)**.
+
+![SmartFound demo](./demo.gif)
 
 **Supabase Cloud vs local Docker**, and a **production checklist**, are documented in **[docs/supabase-environments.md](./docs/supabase-environments.md)**.
 
@@ -36,6 +38,14 @@ From the **repository root**:
 npx supabase start
 ```
 
+Or, after `cd frontend && npm install` (which pins the Supabase CLI as a devDependency), you can use the pinned version via the npm scripts:
+
+```bash
+cd frontend
+npm install
+npm run db:start
+```
+
 Wait until all containers are healthy. The **REST API** your app uses is at **`http://127.0.0.1:54321`** (shown as **Project URL** in `supabase status`).
 
 If `supabase status` lists **Stopped services** (e.g. `imgproxy`, `pooler`), that is normal when those optional services are disabled; the stack can still be usable while it reports “local development setup is running.”
@@ -44,6 +54,7 @@ If `supabase status` lists **Stopped services** (e.g. `imgproxy`, `pooler`), tha
 
 ```bash
 npx supabase db reset
+# or, from frontend/:  npm run db:reset
 ```
 
 This applies `supabase/migrations/*.sql` and, if enabled in `supabase/config.toml`, `supabase/seed.sql`.
@@ -52,6 +63,7 @@ This applies `supabase/migrations/*.sql` and, if enabled in `supabase/config.tom
 
 ```bash
 npx supabase status
+# or, from frontend/:  npm run db:status
 ```
 
 Use the **APIs** and **Authentication Keys** sections from the output:
@@ -109,6 +121,7 @@ uv run main.py --test-run
 
 ```bash
 npx supabase stop
+# or, from frontend/:  npm run db:stop
 ```
 
 ---
@@ -274,13 +287,15 @@ cd scraper && source .venv/bin/activate && uv run main.py
 
 ```bash
 npx supabase start | stop | status | db reset
+# pinned (after `cd frontend && npm install`):
+npm run db:start | db:stop | db:status | db:reset
 ```
 
 ---
 
 ## Contributing
 
-See **[plan.md](./plan.md)**. Do not commit secrets.
+See **[docs/plan.md](./docs/plan.md)**. Do not commit secrets.
 
 ---
 

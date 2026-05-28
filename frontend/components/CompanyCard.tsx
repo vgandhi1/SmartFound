@@ -1,7 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { ExternalLink, Briefcase, TrendingUp } from "lucide-react";
-import { getClearbitLogoUrl } from "@/lib/utils";
+import { getCompanyLogoUrl } from "@/lib/utils";
 import type { Company } from "@/types";
 
 interface CompanyCardProps {
@@ -20,7 +22,7 @@ const FUNDING_COLOR: Record<string, string> = {
 };
 
 export function CompanyCard({ company, jobCount }: CompanyCardProps) {
-  const logoUrl = company.logo_url || getClearbitLogoUrl(company.website);
+  const logoUrl = company.logo_url || getCompanyLogoUrl(company.website);
 
   return (
     <Link

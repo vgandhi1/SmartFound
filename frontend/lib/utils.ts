@@ -70,12 +70,16 @@ export const ALL_CATEGORIES: CategoryTag[] = [
   "EV / Battery Tech",
 ];
 
-export function getClearbitLogoUrl(website: string): string {
+// Free, key-less icon service. Used as a fallback when a company has no
+// custom logo_url. DuckDuckGo's ip3 endpoint typically returns higher-quality
+// icons than the standard /16x16 favicon, and is stable / no rate limit.
+// (Clearbit's free logo.clearbit.com endpoint was discontinued.)
+export function getCompanyLogoUrl(website: string): string {
   try {
     const domain = new URL(
       website.startsWith("http") ? website : `https://${website}`
-    ).hostname.replace("www.", "");
-    return `https://logo.clearbit.com/${domain}`;
+    ).hostname.replace(/^www\./, "");
+    return `https://icons.duckduckgo.com/ip3/${domain}.ico`;
   } catch {
     return "";
   }

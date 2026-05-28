@@ -57,4 +57,4 @@ There is **no** `visa_sponsorship` column until a migration adds it.
 
 ---
 
-For setup (local vs production), see **[readme.md](./readme.md)**.
+For setup (local vs production), see **[readme.md](../readme.md)**.

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Wifi, DollarSign, Building2, Clock } from "lucide-react";
 import { CategoryPill } from "@/components/CategoryPill";
-import { formatSalary, formatRelativeDate, getClearbitLogoUrl } from "@/lib/utils";
+import { formatSalary, formatRelativeDate, getCompanyLogoUrl } from "@/lib/utils";
 import type { Job } from "@/types";
 
 interface JobCardProps {
@@ -12,7 +12,7 @@ interface JobCardProps {
 
 export function JobCard({ job, hideCompany = false }: JobCardProps) {
   const company = job.company;
-  const logoUrl = company?.logo_url || (company ? getClearbitLogoUrl(company.website) : "");
+  const logoUrl = company?.logo_url || (company ? getCompanyLogoUrl(company.website) : "");
 
   return (
     <Link

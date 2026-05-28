@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { CategoryPill } from "@/components/CategoryPill";
-import { formatSalary, formatRelativeDate, getClearbitLogoUrl } from "@/lib/utils";
+import { formatSalary, formatRelativeDate, getCompanyLogoUrl } from "@/lib/utils";
 import type { Job } from "@/types";
 
 interface PageProps {
@@ -52,7 +52,7 @@ export default async function JobDetailPage({ params }: PageProps) {
 
   const typedJob = job as unknown as Job;
   const company = typedJob.company!;
-  const logoUrl = company.logo_url || getClearbitLogoUrl(company.website);
+  const logoUrl = company.logo_url || getCompanyLogoUrl(company.website);
 
   // Fetch more jobs from same company
   const { data: relatedJobs } = await supabase
@@ -86,7 +86,6 @@ export default async function JobDetailPage({ params }: PageProps) {
                     alt={company.name}
                     fill
                     className="object-contain p-2"
-                    onError={() => {}}
                   />
                 ) : (
                   <Building2

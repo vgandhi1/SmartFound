@@ -6,13 +6,27 @@ supabase/.temp/
 node_modules/
 frontend/.next/
 frontend/out/
+frontend/tsconfig.tsbuildinfo
 
 # Environment
 .env
 .env.local
+.env.*.local
 *.local
 
 # Python
 scraper/.venv/
 __pycache__/
 *.pyc
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
