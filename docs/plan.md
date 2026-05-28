@@ -57,4 +57,4 @@ There is **no** `visa_sponsorship` column until a migration adds it.
 
 ---
 
-For setup (local vs production), see **[readme.md](../readme.md)**.
+For setup (local vs production), see **[readme.md](../readme.md)**. For upcoming work (Physical AI category, visa sponsorship, new ATS modules), see **[future_plan.md](./future_plan.md)**.
