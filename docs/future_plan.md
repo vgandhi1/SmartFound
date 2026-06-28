@@ -201,6 +201,39 @@ Run it locally first against the local Supabase, then against production with th
 
 ---
 
+## 4. Semantic search & fit analysis (from archived AI Job Board)
+
+**Goal:** bring pgvector semantic search, on-demand job fit analysis, and Ollama/OpenAI provider switching into SmartFound—capabilities that lived in the archived `vgandhi1/AI-job-board` prototype.
+
+**Reference source (preserved in-repo):** [`legacy/ai-job-board/`](../legacy/ai-job-board/)  
+**Full runbook:** [`semantic-search-from-legacy.md`](./semantic-search-from-legacy.md)
+
+### 4.1 What to port (priority order)
+
+1. **pgvector + embeddings** — migration `002`, `vector_service.py`, backfill script (from `legacy/.../backend/app/services/vector_service.py`)
+2. **LLM provider switch** — `llm_client.py` into `scraper/processors/`; extend `scraper/.env.example`
+3. **Semantic search API** — Next.js route calling Supabase `match_jobs` RPC (from `legacy/.../routers/search.py`)
+4. **Fit analysis UX** — API route + job detail panel (from `fit_analysis_service.py`, `JobInsightCard.tsx`)
+5. **Optional:** LinkedIn/Indeed/Wellfound scrapers (from `scraper_service.py`) — admin-only, ToS-sensitive
+
+### 4.2 Rollout order
+
+1. Ship `supabase/migrations/002_add_pgvector_embeddings.sql` + backfill script locally.
+2. Port `llm_client.py`; refactor `ai_classifier.py` to use it.
+3. Add semantic search API + UI mode on jobs page.
+4. Add fit analysis to job detail page.
+5. Document in `readme.md` when shipped; remove this section from `future_plan.md`.
+
+### 4.3 What can go wrong
+
+| Symptom | Likely cause |
+|---|---|
+| Vector search returns nothing | Embeddings not backfilled; dimension mismatch (1536 vs 768 for Ollama) |
+| Fit analysis 500 | Missing `OPENAI_API_KEY` or rate limit; check server-side logs only |
+| Ollama unreachable from scraper | WSL/Docker networking — see `legacy/ai-job-board/ORIGINAL-README.md` |
+
+---
+
 ## 3. Other backlog items
 
 These are tracked at a higher level in [plan.md](./plan.md). Promote to a dedicated section here when you're ready to ship one:

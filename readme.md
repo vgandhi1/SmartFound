@@ -2,13 +2,17 @@
 
 Industry 4.0 job board connecting IT/OT engineering roles with hard-tech employers.
 
+> **Evolved from [AI Job Board](https://github.com/vgandhi1/AI-job-board)** (archived 2026-06-28). Critical legacy source—semantic search, fit analysis, Ollama provider switch, LinkedIn/Indeed/Wellfound scrapers—is preserved under [`legacy/ai-job-board/`](./legacy/ai-job-board/) with a porting runbook in [`docs/semantic-search-from-legacy.md`](./docs/semantic-search-from-legacy.md).
+
 ![SmartFound demo](./demo.gif)
 
 ## Docs
 
 - **[docs/plan.md](./docs/plan.md)** — product vision and what is shipped today.
 - **[docs/supabase-environments.md](./docs/supabase-environments.md)** — Supabase Cloud vs local Docker, and the production checklist.
-- **[docs/future_plan.md](./docs/future_plan.md)** — runbooks for upcoming work (Physical AI category, visa sponsorship, new ATS modules).
+- **[docs/future_plan.md](./docs/future_plan.md)** — runbooks for upcoming work (Physical AI category, visa sponsorship, semantic search port).
+- **[docs/semantic-search-from-legacy.md](./docs/semantic-search-from-legacy.md)** — port pgvector search, fit analysis, and Ollama from archived AI Job Board.
+- **[legacy/ai-job-board/](./legacy/ai-job-board/)** — preserved reference source from the archived prototype.
 
 ---
 
